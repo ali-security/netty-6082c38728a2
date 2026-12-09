@@ -17,6 +17,7 @@ package io.netty.handler.ssl.ocsp;
 
 import io.netty.util.concurrent.Promise;
 import org.bouncycastle.cert.ocsp.BasicOCSPResp;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import javax.net.ssl.HttpsURLConnection;
@@ -30,6 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 class OcspClientTest {
 
+    @Disabled("Live-network test: netty.io's current certificate no longer carries an OCSP responder URL (Let's Encrypt ended OCSP in 2025)")
     @Test
     void simpleOcspQueryTest() throws IOException, ExecutionException, InterruptedException {
         HttpsURLConnection httpsConnection = null;
